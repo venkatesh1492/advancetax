@@ -1,0 +1,5 @@
+# Vercel publishes only the static site in /site. Keep the Go desktop wrapper,
+# tests and icon sources out of the deployment so Vercel does not try to build them.
+desktop/
+tests/
+icon/

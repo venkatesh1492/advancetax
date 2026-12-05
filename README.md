@@ -24,6 +24,7 @@ The app is a static website: plain HTML, CSS and JavaScript with no server or da
 | `desktop/` | Optional Windows `.exe` wrapper (Go) that serves `site/` locally |
 | `icon/` | Icon source and the script that builds the Windows icon resource |
 | `netlify.toml` | Tells Netlify to publish `site/` |
+| `vercel.json`, `.vercelignore` | Tell Vercel to publish `site/` only (no build) |
 | `.github/workflows/` | Tests on every push; optional GitHub Pages deploy; optional `.exe` build |
 
 ## Put it on GitHub
@@ -56,6 +57,12 @@ The app is a static website: plain HTML, CSS and JavaScript with no server or da
 4. HTTPS is issued automatically. From then on, **every commit to `main` goes live within about a minute.**
 
 If you already have a drag-and-drop project on Netlify for this domain, either link that project to the repository (Project configuration → Build & deploy → Link repository), or remove the domain from the old project before adding it to the new one.
+
+### Option A2: Vercel linked to GitHub
+
+1. Vercel → **Add New → Project** → import `venkatesh1492/advancetax`.
+2. Leave **Root Directory** as the repository root (`./`), not `desktop`. `vercel.json` sets *Framework: Other*, no build command and output directory `site`. `.vercelignore` keeps the Go desktop code out, so Vercel does not try to build it.
+3. Project → **Settings → Domains** → add `advancetax.svtvp.in`. Then, in GoDaddy, set the `advancetax` CNAME to the value Vercel shows, replacing the Netlify value. Use only one host for the domain.
 
 ### Option B: GitHub Pages
 
