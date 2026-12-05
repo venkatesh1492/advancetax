@@ -1,0 +1,4 @@
+# Netlify: publish the static site in /site. No build step is needed.
+[build]
+  publish = "site"
+  command = ""

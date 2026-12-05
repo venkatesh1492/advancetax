@@ -1,0 +1,10 @@
+# desktop build output and the copy of the site embedded into the .exe
+desktop/web/
+dist/
+*.exe
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

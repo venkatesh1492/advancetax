@@ -1,0 +1,22 @@
+# Builds "Advance Tax Studio.exe" from the same /site files. Run it from the
+# Actions tab (Run workflow); download the .exe from the run's Artifacts.
+name: Build Windows desktop app
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - name: Embed the site and build
+        run: |
+          rm -rf desktop/web && cp -r site desktop/web
+          cd desktop
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o "../dist/Advance Tax Studio.exe" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Advance-Tax-Studio-windows
+          path: dist/

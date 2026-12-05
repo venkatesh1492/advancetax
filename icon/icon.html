@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><style>
+@font-face{font-family:P;src:url(PlayfairDisplay_700Bold.ttf)}
+@font-face{font-family:I;src:url(Inter_600SemiBold.ttf);font-weight:600}
+@font-face{font-family:I;src:url(Inter_400Regular.ttf);font-weight:400}
+html,body{margin:0;background:transparent}
+</style></head><body>
+<svg id="full" width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17304a"/><stop offset="1" stop-color="#0b1724"/></linearGradient>
+  <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c97a"/><stop offset="1" stop-color="#b8923a"/></linearGradient>
+  <radialGradient id="glow" cx=".85" cy=".1" r=".9"><stop offset="0" stop-color="#c9a84c" stop-opacity=".28"/><stop offset=".6" stop-color="#c9a84c" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect x="8" y="8" width="496" height="496" rx="108" fill="url(#bg)"/>
+ <rect x="8" y="8" width="496" height="496" rx="108" fill="url(#glow)"/>
+ <rect x="26" y="26" width="460" height="460" rx="92" fill="none" stroke="#c9a84c" stroke-opacity=".55" stroke-width="5"/>
+ <text x="168" y="368" text-anchor="middle" font-family="P" font-weight="700" font-size="330" fill="url(#gd)">₹</text>
+ <g fill="url(#gd)">
+  <rect x="290" y="338" width="34" height="56" rx="7" opacity=".55"/>
+  <rect x="336" y="288" width="34" height="106" rx="7" opacity=".7"/>
+  <rect x="382" y="226" width="34" height="168" rx="7" opacity=".85"/>
+  <rect x="428" y="150" width="34" height="244" rx="7" transform="translate(-6 0)"/>
+ </g>
+ <rect x="282" y="408" width="182" height="6" rx="3" fill="#c9a84c" opacity=".6"/>
+</svg>
+<svg id="small" width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17304a"/><stop offset="1" stop-color="#0b1724"/></linearGradient></defs>
+ <rect x="0" y="0" width="512" height="512" rx="104" fill="url(#bg2)"/>
+ <text x="256" y="412" text-anchor="middle" font-family="P" font-weight="700" font-size="470" fill="#d9b85f">₹</text>
+</svg>
+<div id="thumb" style="width:1200px;height:630px;position:relative;overflow:hidden;background:linear-gradient(160deg,#17304a,#0b1724 70%);font-family:I">
+ <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 92% 0%,rgba(201,168,76,.28),transparent 60%)"></div>
+ <div style="position:absolute;left:0;right:0;bottom:0;height:8px;background:#c9a84c"></div>
+ <img id="ti" style="position:absolute;left:96px;top:155px;width:320px;height:320px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))">
+ <div style="position:absolute;left:480px;top:170px;right:80px;color:#fff">
+  <div style="font:600 22px I;color:#c9a84c;letter-spacing:.04em">S V T V P &amp; ASSOCIATES LLP</div>
+  <div style="font:700 82px/1.02 P;margin-top:18px">Advance Tax<br>Studio</div>
+  <div style="font:400 25px/1.45 I;color:#c9d3df;margin-top:26px">Advance tax calculator · Income-tax Act, 2025<br>Instalments, interest and client-ready PDFs</div>
+ </div>
+</div>
+</body></html>

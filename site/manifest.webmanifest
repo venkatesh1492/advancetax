@@ -1,0 +1,15 @@
+{
+  "name": "Advance Tax Studio — S V T V P & Associates LLP",
+  "short_name": "Advance Tax",
+  "description": "Advance tax calculator under the Income-tax Act, 2025: instalments, interest, bulk computation and client PDFs.",
+  "start_url": "./index.html#compute",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#0d1b2a",
+  "icons": [
+    { "src": "img/icon192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/maskable512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
