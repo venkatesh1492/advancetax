@@ -667,7 +667,8 @@ async function boot() {
   $('#modeTxt').textContent = Store.mode === 'desktop' ? 'Saved on this computer' : 'Browser storage';
   const d = Store.data.draft;
   ST = d && d.inputs ? { inputs:d.inputs, clientId:d.clientId || null, versionId:d.versionId || null, label:d.label || '', dirty:!!d.dirty } : { inputs:defaults(), clientId:null, versionId:null, label:'', dirty:false };
-  if (!d || !d.inputs) { if (!Store.data.clients.length) Object.assign(ST.inputs, { cName:'Sample client', sal:1800000, os:120000, s111:150000, l112a:300000, tds:150000, p1:12000, p2:24000 }); }
+  // Earlier versions pre-filled an unsaved 'Sample client'; clear it so the app opens blank.
+  if (!ST.clientId && ST.inputs.cName === 'Sample client' && ST.inputs.sal === 1800000 && ST.inputs.os === 120000) ST = { inputs:defaults(), clientId:null, versionId:null, label:'', dirty:false };
   addEventListener('hashchange', route); route();
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveComp(false); } if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p' && location.hash !== '#settings') { e.preventDefault(); makePdf(R || E.calc(ST.inputs, CFG), { label:ST.label }); } });
   if (Store.mode === 'desktop') log('App opened', '', 'Version ' + (Store.info.version || ''));
